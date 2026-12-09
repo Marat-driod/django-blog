@@ -1,0 +1,23 @@
+{% extends "blog/base.html" %}
+{% block title %}Все статьи{% endblock %}
+{% block content %}
+  <h1>Статьи</h1>
+  {% for article in object_list %}
+    <div class="article">
+      <h2><a href="{% url 'article-detail' article.pk %}">{{ article.title }}</a></h2>
+      <p>{{ article.author }} · {{ article.created_at|date:"d.m.Y" }}</p>
+      <p>{{ article.content|truncatewords:30 }}</p>
+      {% for tag in article.tags.all %}<span class="tag">{{ tag.name }}</span>{% endfor %}
+    </div>
+  {% empty %}
+    <p>Пока нет статей.</p>
+  {% endfor %}
+
+  {% if is_paginated %}
+    <p>
+      {% if page_obj.has_previous %}<a href="?page={{ page_obj.previous_page_number }}">Назад</a>{% endif %}
+      Страница {{ page_obj.number }} из {{ page_obj.paginator.num_pages }}
+      {% if page_obj.has_next %}<a href="?page={{ page_obj.next_page_number }}">Вперёд</a>{% endif %}
+    </p>
+  {% endif %}
+{% endblock %}

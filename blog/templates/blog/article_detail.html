@@ -1,0 +1,22 @@
+{% extends "blog/base.html" %}
+{% block title %}{{ article.title }}{% endblock %}
+{% block content %}
+  <h1>{{ article.title }}</h1>
+  <p>{{ article.author }} · {{ article.created_at|date:"d.m.Y H:i" }}</p>
+  {{ article.content|linebreaks }}
+  {% for tag in article.tags.all %}<span class="tag">{{ tag.name }}</span>{% endfor %}
+
+  {% if user == article.author %}
+    <p>
+      <a href="{% url 'article-update' article.pk %}">Редактировать</a> |
+      <a href="{% url 'article-delete' article.pk %}">Удалить</a>
+    </p>
+  {% endif %}
+
+  <h3>Комментарии ({{ article.comments.count }})</h3>
+  {% for comment in article.comments.all %}
+    <p><b>{{ comment.author }}</b>: {{ comment.text }}</p>
+  {% empty %}
+    <p>Комментариев пока нет.</p>
+  {% endfor %}
+{% endblock %}
