@@ -1,3 +1,6 @@
+from django.contrib.auth import login
+from django.shortcuts import redirect
+from django.views.generic import FormView
 from django.contrib.auth.mixins import LoginRequiredMixin, UserPassesTestMixin
 from django.urls import reverse_lazy
 from django.views.generic import (
@@ -8,7 +11,7 @@ from django.views.generic import (
     UpdateView,
 )
 
-from .forms import ArticleForm
+from .forms import ArticleForm, RegisterForm
 from .models import Article
 
 
@@ -62,3 +65,14 @@ class ArticleDeleteView(LoginRequiredMixin, AuthorRequiredMixin, DeleteView):
     model = Article
     template_name = "blog/article_confirm_delete.html"
     success_url = reverse_lazy("article-list")
+    
+    
+class RegisterView(FormView):
+    template_name = "registration/register.html"
+    form_class = RegisterForm
+    success_url = reverse_lazy("article-list")
+
+    def form_valid(self, form):
+        user = form.save()
+        login(self.request, user)
+        return redirect(self.success_url)
