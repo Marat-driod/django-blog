@@ -6,6 +6,7 @@ from blog.views import RegisterView
 
 urlpatterns = [
     path("admin/", admin.site.urls),
+    path("api/", include("blog.api_urls")),
     path("register/", RegisterView.as_view(), name="register"),
     path("login/", auth_views.LoginView.as_view(), name="login"),
     path("logout/", auth_views.LogoutView.as_view(), name="logout"),
